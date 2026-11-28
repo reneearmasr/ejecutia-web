@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07152d">
+  <title>Ejecutia — Gestión presupuestal pública</title>
+  <meta name="description" content="Ejecutia: programa, ejecuta y controla el presupuesto público de tu entidad en un solo lugar. Tableros de ejecución, previsiones, locadores, POI multianual e inteligencia artificial.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ejecutia — Programa, ejecuta y controla, todo en un solo lugar">
+  <meta property="og:description" content="Gestión presupuestal pública con tableros, alertas e inteligencia artificial. Solicita tu demo gratuita.">
+  <meta property="og:locale" content="es_PE">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect x='1' y='1' width='42' height='42' rx='11' fill='%2307152d' stroke='%2354ded4'/%3E%3Cpath d='M7 28h8l5-14 5 19 5-10h7' fill='none' stroke='%23c8ec75' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&amp;family=Open+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#07152d;--navy2:#0d2345;--cyan:#54ded4;--lime:#c8ec75;--violet:#a69afa;--white:#f4f8ff;--muted:#b9c9d9}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;width:100%;color:var(--white);font-family:'Open Sans',sans-serif;line-height:1.65;overflow-x:hidden;background:#07152d}
+    body::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:1100px;pointer-events:none;background:radial-gradient(ellipse at 82% 14%,#137b7b44,transparent 37%),radial-gradient(ellipse at 12% 38%,#6655bb33,transparent 42%)}
+    h1,h2,h3,h4{font-family:Montserrat,sans-serif;line-height:1.22;letter-spacing:-.035em}a{text-decoration:none}button{font:inherit}a,button{outline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid var(--lime);border-radius:5px}
+    .shell{width:min(1180px,calc(100% - 48px));margin-inline:auto}.section{padding:96px 0}.eyebrow{font-size:.76rem!important;letter-spacing:.19em;text-transform:uppercase;font-weight:700;color:var(--cyan);margin-bottom:18px}.section-title{max-width:780px;margin:0 0 18px;font-size:clamp(2rem,4vw,3.45rem);font-weight:600}.section-intro{max-width:680px;color:var(--muted);margin:0 0 38px}.muted{color:var(--muted)}.glass{background:linear-gradient(145deg,rgba(31,61,95,.78),rgba(14,34,65,.68));border:1px solid rgba(176,227,238,.19);box-shadow:0 24px 55px #030c2070;backdrop-filter:blur(18px)}
+    .action{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px;min-height:50px;border-radius:10px;font-weight:700;white-space:nowrap;transition:transform .25s,box-shadow .25s,background .25s}.action:hover{transform:translateY(-3px);box-shadow:0 12px 30px #44dacf40}.action svg{width:19px;height:19px;flex:none}.primary{background:var(--cyan);color:#062237}.secondary{border:1px solid #8ecbd4a1;color:var(--white);background:#ffffff0b}.small-action{min-height:42px;padding:10px 17px;font-size:.86rem}
+    .site-header{position:sticky;top:0;z-index:50;background:#07152de8;border-bottom:1px solid #ffffff1a;backdrop-filter:blur(20px)}.header-inner{min-height:82px;display:flex;align-items:center;gap:32px;justify-content:space-between}.brand{display:inline-flex;align-items:center;gap:11px;color:var(--white);flex-shrink:0}.brand-mark{width:38px;height:38px;flex:none}.brand strong{display:block;font:600 1.34rem Montserrat,sans-serif;line-height:1.2;letter-spacing:-.04em}.brand small{display:block;color:#a9c4d0;font-size:.59rem;line-height:1.4}.desktop-nav{display:flex;align-items:center;gap:25px}.desktop-nav a{color:#d4e2ed;font-size:.84rem;font-weight:600;transition:color .2s}.desktop-nav a:hover{color:var(--lime)}.menu-toggle{display:none;background:none;border:1px solid #8ecbd466;color:var(--white);padding:9px;border-radius:8px;cursor:pointer}.menu-toggle svg{width:22px;height:22px}.mobile-nav{display:none;padding:0 24px 18px}.mobile-nav a{display:block;padding:11px 4px;color:var(--white);font-weight:600;border-bottom:1px solid #ffffff15}.mobile-nav[hidden]{display:none!important}.progress-track{position:absolute;bottom:0;left:0;width:100%;height:2px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--lime))}
+    .hero{padding:105px 0 95px;position:relative}.hero-grid{display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:56px}.hero h1{font-size:clamp(2.65rem,5vw,4.65rem);font-weight:600;margin:0 0 23px}.hero-description{font-size:1.06rem;color:#d3e3ed;max-width:570px;margin:0 0 32px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px}.hero-glow{position:absolute;right:1%;top:6%;width:35%;aspect-ratio:1;background:#2acfc438;filter:blur(105px);pointer-events:none}
+    .dashboard{position:relative;border-radius:23px;padding:20px;transform:perspective(1100px) rotateY(-3deg);box-shadow:0 35px 100px #0008}.dash-head,.dash-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.dash-head{padding-bottom:17px;border-bottom:1px solid #ffffff1d}.dash-name{font:600 .95rem Montserrat,sans-serif}.demo-tag{font-size:.67rem;font-weight:700;color:var(--lime);border:1px solid #c8ec7566;padding:3px 8px;border-radius:30px}.dash-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:17px 0}.kpi{border:1px solid #ffffff19;background:#ffffff0a;padding:11px;border-radius:10px}.kpi span{display:block;font-size:.66rem;color:#c4d7e4}.kpi strong{display:block;margin-top:5px;font:600 clamp(.92rem,1.6vw,1.25rem) Montserrat,sans-serif}.dash-charts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chart-box{border-radius:11px;border:1px solid #ffffff1a;background:#07172b9c;padding:13px;min-width:0}.chart-label{font-size:.68rem;color:#c4d7e4;display:block;margin-bottom:9px}.bar-chart{height:91px;display:flex;align-items:end;justify-content:space-around;gap:6px;border-bottom:1px solid #ffffff30;padding:0 7px}.bar-chart i{display:block;width:16%;height:var(--bar);border-radius:4px 4px 0 0;background:linear-gradient(var(--cyan),#397eac)}.bar-chart i:nth-child(even){background:linear-gradient(var(--lime),#62a68b)}.curve-svg{width:100%;height:91px;overflow:visible}.curve-line{fill:none;stroke:var(--cyan);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:230;stroke-dashoffset:230}.curve-area{fill:#54ded41c}.visible .curve-line{animation:draw 1.8s .4s forwards}.traffic{display:flex;align-items:center;gap:8px;margin-top:13px;font-size:.67rem;color:#bed2de}.light{width:11px;height:11px;border-radius:50%;display:inline-block}.green{background:#91dc9e}.yellow{background:#f0cf78}.red{background:#f18e91}.chat-demo{position:absolute;right:-20px;bottom:-58px;width:min(330px,80%);padding:15px;border-radius:14px;background:#173453;border:1px solid #86ddd27a;box-shadow:0 20px 55px #010a20a8}.chat-top{display:flex;gap:8px;align-items:center;font-size:.71rem;font-weight:700;color:var(--cyan);margin-bottom:8px}.chat-top svg{width:17px;height:17px}.chat-demo p{font-size:.73rem;line-height:1.45;margin:5px 0}.chat-reply{color:#bce6d8;border-left:2px solid var(--lime);padding-left:9px}
+    .video-section{padding:76px 0;background:#0a1934}.video-shell{display:flex;flex-direction:column;align-items:center}.video-shell .section-title{text-align:center;margin-bottom:30px}.video-frame{width:min(900px,100%);aspect-ratio:16/9;overflow:hidden;border:1px solid #ffffff24;border-radius:20px;background:#07152d;box-shadow:0 24px 55px #030c2070}.video-frame iframe{width:100%;height:100%;border:0;display:block}.cycle-section{padding:40px 0;background:#ffffff09;border-block:1px solid #ffffff16}.cycle-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.cycle-item{display:flex;align-items:center;gap:13px;position:relative}.cycle-icon,.step-icon{width:52px;height:52px;flex:none;border-radius:12px;display:grid;place-items:center;color:var(--cyan);background:#54ded41b;border:1px solid #54ded444}.cycle-icon svg,.step-icon svg{width:26px;height:26px}.cycle-item strong{font:600 .87rem Montserrat,sans-serif}.cycle-arrow{margin-left:auto;color:var(--lime);width:18px;height:18px}
+    .metrics{padding:76px 0}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.metric{border-left:1px solid #69cfc999;padding:9px 0 9px 21px}.metric-value{display:block;font:600 clamp(1.7rem,3vw,2.6rem) Montserrat,sans-serif;color:var(--lime);line-height:1.15;margin-bottom:9px}.metric-label{display:block;color:#d4e2ed;font-size:.88rem}
+    .solutions-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.solution-card{padding:28px;border-radius:18px;transition:transform .3s,border-color .3s,box-shadow .3s}.solution-card:hover,.service-card:hover{transform:translateY(-6px);border-color:#69d8caad;box-shadow:0 28px 65px #0008}.solution-top{display:flex;align-items:center;gap:15px;margin-bottom:16px}.large-icon{width:53px;height:53px;border-radius:13px;display:grid;place-items:center;background:#54ded41c;color:var(--cyan);flex:none}.large-icon svg{width:27px;height:27px;transition:transform .25s}.solution-card:hover .large-icon svg{transform:translateY(-3px)}.solution-card h3,.service-card h3{font-size:1.25rem;font-weight:600;margin:0}.solution-card p{color:#d1deea;font-size:.89rem;line-height:1.8;margin:0 0 19px}.detail-line{width:100%;height:1px;background:linear-gradient(90deg,#54ded480,transparent);margin-bottom:15px}.mini{height:36px;display:flex;align-items:end;gap:7px;color:var(--lime);font-size:.72rem}.mini b{display:block;width:13%;height:var(--h);background:linear-gradient(var(--cyan),#357aa8);border-radius:3px 3px 0 0}.mini-years,.mini-states,.mini-months{align-items:center;flex-wrap:wrap}.mini-years span,.mini-states span,.mini-months span{border:1px solid #80d8ce5e;background:#54ded41a;padding:4px 10px;border-radius:5px}.mini-months span:nth-child(even){border-color:#c8ec7580}.badge{display:inline-block;font-size:.67rem;color:#071b31;background:var(--lime);font-weight:700;padding:3px 9px;border-radius:30px;margin-left:auto}
+    .service-section{background:linear-gradient(180deg,#0c2040,#0a1934)}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;align-items:stretch}.service-card{display:flex;flex-direction:column;position:relative;border-radius:17px;padding:28px;transition:transform .3s,border-color .3s,box-shadow .3s}.service-card.featured{border-color:#a9e8b19e;box-shadow:0 0 36px #8adc8530,0 22px 55px #0006}.service-card .service-number{color:var(--cyan);font:600 .77rem Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:15px}.service-card h3{min-height:61px}.service-card p{font-size:.88rem;color:#d4e1ed;line-height:1.8;flex:1;margin:13px 0 24px}.service-card .action{align-self:flex-start}.service-badge{position:absolute;right:20px;top:-14px;background:var(--lime);color:#092236;padding:5px 13px;border-radius:30px;font-size:.71rem;font-weight:700}.pricing-note{text-align:center;color:#d9e8f1;margin:32px 0 0;font-size:.91rem}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;position:relative;margin-top:50px}.steps::before{content:"";position:absolute;left:16%;right:16%;top:28px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--lime),var(--violet));transform:scaleX(0);transform-origin:left}.steps.visible::before{animation:connect 1.4s .2s forwards}.step{text-align:center;position:relative}.step-icon{margin:0 auto 20px;width:58px;height:58px;background:#123751}.step h3{font-size:1.08rem;font-weight:600;margin:0}.step-index{display:block;color:var(--lime);font-size:.72rem;font-weight:700;letter-spacing:.16em;margin-bottom:9px}
+    .audience{background:#ffffff06;border-block:1px solid #ffffff12}.audience-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.audience-card{padding:22px 15px;min-height:145px;border:1px solid #ffffff28;border-radius:13px;background:#ffffff09;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px}.audience-card svg{width:28px;height:28px;color:var(--cyan)}.audience-card strong{font:600 .82rem Montserrat,sans-serif}
+    .cta-section{padding:92px 0}.cta-panel{overflow:hidden;position:relative;text-align:center;border-radius:24px;padding:77px 25px;background:linear-gradient(120deg,#0c4058,#10555c 40%,#39517c 78%,#35295c);border:1px solid #8de9d27d;box-shadow:0 32px 75px #020c2480}.cta-panel::before,.cta-panel::after{content:"";position:absolute;border-radius:50%;pointer-events:none}.cta-panel::before{width:260px;height:260px;left:-95px;top:-110px;background:#c8ec7540;filter:blur(50px)}.cta-panel::after{width:260px;height:260px;right:-90px;bottom:-120px;background:#aa8df35c;filter:blur(45px)}.cta-panel h2{font-size:clamp(2rem,4vw,3.4rem);font-weight:600;margin:0 0 16px}.cta-panel p{color:#e2f4f0;margin:0 0 27px}.cta-panel .action{position:relative;z-index:1;background:var(--lime);color:#092236}
+    .footer{border-top:1px solid #ffffff24;padding:38px 0}.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:25px}.footer-contact a{color:var(--cyan);font-weight:600;overflow-wrap:anywhere}.footer-contact a:hover{text-decoration:underline}.copyright{font-size:.77rem;color:#9cb4c5;margin-top:8px}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}.reveal.from-left{transform:translateX(-25px)}.reveal.from-right{transform:translateX(25px)}.reveal.visible{opacity:1;transform:none}.stagger>*{transition-delay:calc(var(--i,0) * 90ms)}
+    .faq-list{display:grid;gap:12px;max-width:860px}.faq-item{border-radius:14px;padding:0}.faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font:600 1rem Montserrat,sans-serif}.faq-item summary::-webkit-details-marker{display:none}.faq-item summary::after{content:"+";color:var(--lime);font-size:1.5rem;line-height:1;transition:transform .25s}.faq-item[open] summary::after{transform:rotate(45deg)}.faq-item p{margin:0;padding:0 24px 22px;color:#d1deea;font-size:.92rem}
+    .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 10px 30px #0008;transition:transform .25s}.wa-float:hover{transform:scale(1.08)}.wa-float svg{width:30px;height:30px}
+    h1,h2,h3,h4,p{margin-top:0}svg{display:inline-block;vertical-align:middle}
+    @keyframes draw{to{stroke-dashoffset:0}}@keyframes connect{to{transform:scaleX(1)}}
+    @media(max-width:1050px){.desktop-nav{gap:13px}.desktop-nav a{font-size:.76rem}.header-inner{gap:16px}.hero-grid{gap:32px}}
+    @media(max-width:800px){.desktop-nav,.header-cta{display:none}.menu-toggle{display:block}.mobile-nav:not([hidden]){display:block}.hero{padding:75px 0 110px}.hero-grid{grid-template-columns:1fr;gap:48px}.hero h1{max-width:720px}.dashboard{max-width:620px;margin:auto;transform:none}.chat-demo{right:0}.cycle-grid,.metric-grid{grid-template-columns:repeat(2,1fr)}.cycle-arrow{display:none}.service-grid{grid-template-columns:1fr}.service-card h3{min-height:0}.audience-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:560px){.shell{width:calc(100% - 32px)}.section{padding:70px 0}.hero{padding:65px 0 108px}.hero h1{font-size:2.55rem}.hero-actions{align-items:stretch}.hero-actions .action{width:100%}.dashboard{padding:12px}.dash-kpis{gap:5px}.kpi{padding:8px 6px}.kpi strong{font-size:.86rem}.dash-charts{gap:6px}.chart-box{padding:8px}.chat-demo{bottom:-73px;width:88%}.cycle-grid{gap:25px 8px}.cycle-item{gap:8px}.cycle-icon{width:40px;height:40px}.cycle-icon svg{width:20px;height:20px}.cycle-item strong{font-size:.72rem}.metric-grid{gap:23px 8px}.metric{padding-left:13px}.metric-value{font-size:1.55rem}.solutions-grid,.steps{grid-template-columns:1fr}.steps{gap:36px}.steps::before{display:none}.audience-grid{grid-template-columns:repeat(2,1fr)}.footer-inner{align-items:flex-start;flex-direction:column}.cta-panel{padding:65px 18px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal,.reveal.from-left,.reveal.from-right{opacity:1;transform:none}.curve-line{stroke-dashoffset:0}.steps::before{transform:scaleX(1)}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  
+  
+  
+ </head>
+ <body data-template-id="__page-root" class="w-full">
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+   <symbol id="brand-symbol" viewBox="0 0 44 44">
+    <rect x="1" y="1" width="42" height="42" rx="11" fill="#54ded4" fill-opacity=".12" stroke="#54ded4" stroke-opacity=".65"></rect>
+    <path d="M7 28h8l5-14 5 19 5-10h7" fill="none" stroke="#c8ec75" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"></path>
+   </symbol> <symbol id="whatsapp-symbol" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12.04 2a9.93 9.93 0 0 0-8.5 15.1L2 22l5.03-1.32A9.95 9.95 0 1 0 12.04 2Zm0 18.09a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-2.98.78.8-2.9-.2-.31a8.12 8.12 0 1 1 6.81 3.74Zm4.45-6.08c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.68 2.57 4.07 3.6.57.24 1.01.39 1.35.5.57.18 1.09.15 1.5.09.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"></path>
+   </symbol>
+  </svg>
+  <header class="site-header canva-header" data-template-id="header-surface">
+   <div class="shell header-inner">
+    <a class="brand" href="#inicio" aria-label="Ejecutia, ir al inicio">
+     <svg class="brand-mark" aria-hidden="true"><use href="#brand-symbol"></use>
+     </svg><span><strong data-template-id="header-logo" class="canva-text">Ejecutia</strong><small data-template-id="header-tagline" class="canva-text">Programa, ejecuta y controla, todo en un solo lugar</small></span> </a>
+    <nav class="desktop-nav" aria-label="Navegación principal">
+     <a href="#soluciones" data-template-id="nav-solutions" class="canva-link">Soluciones</a> <a href="#niveles" data-template-id="nav-levels" class="canva-link">Niveles de servicio</a> <a href="#como-funciona" data-template-id="nav-how" class="canva-link">Cómo funciona</a> <a href="#preguntas">Preguntas</a> <a href="#contacto" data-template-id="nav-contact" class="canva-link">Contacto</a>
+    </nav><a href="#contacto" data-template-id="header-demo" class="canva-button action primary small-action header-cta">Solicita una demo</a> <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-nav"><i data-lucide="menu"></i></button>
+   </div>
+   <nav id="mobile-nav" class="mobile-nav" aria-label="Navegación móvil" hidden="">
+    <a href="#soluciones" data-template-id="mobile-solutions" class="canva-link">Soluciones</a> <a href="#niveles" data-template-id="mobile-levels" class="canva-link">Niveles de servicio</a> <a href="#como-funciona" data-template-id="mobile-how" class="canva-link">Cómo funciona</a> <a href="#preguntas">Preguntas</a> <a href="#contacto" data-template-id="mobile-contact" class="canva-link">Contacto</a> <a href="#contacto" data-template-id="mobile-demo" class="canva-link">Solicita una demo</a>
+   </nav>
+   <div class="progress-track" aria-hidden="true">
+    <div id="scroll-progress" class="progress-fill"></div>
+   </div>
+  </header>
+  <main>
+   <section id="inicio" class="hero" aria-labelledby="hero-title">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="shell hero-grid">
+     <div class="reveal from-left">
+      <p data-template-id="hero-eyebrow" class="canva-text eyebrow">Gestión presupuestal pública</p>
+      <h1 id="hero-title" data-template-id="hero-title" class="canva-text">Programa, ejecuta y controla, todo en un solo lugar</h1>
+      <p data-template-id="hero-description" class="canva-text hero-description">Ejecutia cubre el ciclo completo de la gestión presupuestal pública: programación, ejecución y seguimiento, con tableros, alertas e inteligencia artificial.</p>
+      <div class="hero-actions">
+       <a href="#video" data-template-id="hero-demo" class="canva-button action primary">Ver demo</a> <a href="https://wa.me/51954822173?text=Hola%2C%20quiero%20solicitar%20una%20demo%20de%20Ejecutia." target="_blank" rel="noopener noreferrer" class="action secondary canva-button" data-template-id="hero-whatsapp" aria-label="Escríbenos por WhatsApp">
+        <svg aria-hidden="true"><use href="#whatsapp-symbol"></use>
+        </svg><span data-template-id="hero-whatsapp-text" class="canva-text">Escríbenos por WhatsApp</span></a>
+      </div>
+     </div>
+     <div class="reveal from-right">
+      <div data-template-id="dashboard-panel" class="dashboard glass canva-panel" aria-label="Maqueta demostrativa de tablero de control">
+       <div class="dash-head"><span data-template-id="dashboard-heading" class="canva-text dash-name">Vista de ejecución</span><span data-template-id="dashboard-demo-tag" class="canva-tag demo-tag">Demo visual</span>
+       </div>
+       <div class="dash-kpis">
+        <div class="kpi"><span data-template-id="kpi-pim-label" class="canva-text">PIM</span><strong data-template-id="kpi-pim-value" class="canva-text">S/ 8,4 M</strong>
+        </div>
+        <div class="kpi"><span data-template-id="kpi-dev-label" class="canva-text">Devengado</span><strong data-template-id="kpi-dev-value" class="canva-text">S/ 5,1 M</strong>
+        </div>
+        <div class="kpi"><span data-template-id="kpi-advance-label" class="canva-text">% de avance</span><strong data-template-id="kpi-advance-value" class="canva-text">61 %</strong>
+        </div>
+       </div>
+       <div class="dash-charts">
+        <div class="chart-box"><span data-template-id="bar-heading" class="canva-text chart-label">Ejecución mensual · ejemplo</span>
+         <div class="bar-chart" role="img" aria-label="Barras decorativas de ejecución mensual"><i style="--bar:35%"></i><i style="--bar:49%"></i><i style="--bar:44%"></i><i style="--bar:67%"></i><i style="--bar:78%"></i><i style="--bar:91%"></i>
+         </div>
+        </div>
+        <div class="chart-box"><span data-template-id="curve-heading" class="canva-text chart-label">Curva de avance · ejemplo</span>
+         <svg viewBox="0 0 210 92" class="curve-svg" role="img" aria-label="Curva decorativa de avance mensual"><path class="curve-area" d="M0 78 L35 74 70 64 105 58 140 42 175 30 210 13 V92 H0Z"></path><path class="curve-line" d="M0 78 L35 74 70 64 105 58 140 42 175 30 210 13"></path>
+         </svg>
+        </div>
+       </div>
+       <div class="traffic"><span data-template-id="traffic-label" class="canva-text">Semáforo por meta</span><span class="light green" aria-label="Verde"></span><span class="light yellow" aria-label="Amarillo"></span><span class="light red" aria-label="Rojo"></span>
+       </div>
+       <aside class="chat-demo" aria-label="Ejemplo de asistente con inteligencia artificial">
+        <div class="chat-top"><i data-lucide="sparkles" aria-hidden="true"></i><span data-template-id="chat-label" class="canva-text">Asistente con IA · Demo visual</span>
+        </div>
+        <p data-template-id="chat-question" class="canva-text">¿Cuánto falta devengar en la meta 0012?</p>
+        <p data-template-id="chat-reply" class="canva-text chat-reply">En esta demostración, consulta la diferencia entre el PIM y el devengado de la meta seleccionada.</p>
+       </aside>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="video" class="video-section" aria-labelledby="video-title">
+    <div class="shell video-shell">
+     <h2 id="video-title" data-template-id="video-title" class="canva-text section-title">Mira Ejecutia en acción</h2>
+     <div class="video-frame"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/w99FhEvEvUI?rel=0" title="Mira Ejecutia en acción" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
+     </div>
+    </div>
+   </section>
+   <section class="cycle-section" aria-label="Ciclo de gestión">
+    <div class="shell cycle-grid stagger">
+     <div class="cycle-item reveal" style="--i:0">
+      <div class="cycle-icon"><i data-lucide="calendar-days"></i>
+      </div><strong data-template-id="cycle-program" class="canva-text">Programación</strong><i class="cycle-arrow" data-lucide="arrow-right" aria-hidden="true"></i>
+     </div>
+     <div class="cycle-item reveal" style="--i:1">
+      <div class="cycle-icon"><i data-lucide="play-circle"></i>
+      </div><strong data-template-id="cycle-execution" class="canva-text">Ejecución</strong><i class="cycle-arrow" data-lucide="arrow-right" aria-hidden="true"></i>
+     </div>
+     <div class="cycle-item reveal" style="--i:2">
+      <div class="cycle-icon"><i data-lucide="scan-eye"></i>
+      </div><strong data-template-id="cycle-tracking" class="canva-text">Seguimiento</strong><i class="cycle-arrow" data-lucide="arrow-right" aria-hidden="true"></i>
+     </div>
+     <div class="cycle-item reveal" style="--i:3">
+      <div class="cycle-icon"><i data-lucide="milestone"></i>
+      </div><strong data-template-id="cycle-decision" class="canva-text">Decisión</strong>
+     </div>
+    </div>
+   </section>
+   <section class="metrics" aria-label="Ejecutia en cifras">
+    <div class="shell metric-grid stagger">
+     <div class="metric reveal" style="--i:0"><strong id="count-solutions" class="metric-value" aria-label="4 soluciones integradas">4</strong><span data-template-id="metric-solutions" class="canva-text metric-label">soluciones integradas</span>
+     </div>
+     <div class="metric reveal" style="--i:1"><strong id="count-language" class="metric-value" aria-label="100% en español">100%</strong><span data-template-id="metric-language" class="canva-text metric-label">en español</span>
+     </div>
+     <div class="metric reveal" style="--i:2"><strong data-template-id="metric-secure-value" class="canva-text metric-value"><i data-lucide="shield-check" aria-hidden="true"></i></strong><span data-template-id="metric-secure" class="canva-text metric-label">Datos seguros en tu entidad</span>
+     </div>
+     <div class="metric reveal" style="--i:3"><strong data-template-id="metric-reports-value" class="canva-text metric-value"><i data-lucide="timer" aria-hidden="true"></i></strong><span data-template-id="metric-reports" class="canva-text metric-label">Reportes en segundos</span>
+     </div>
+    </div>
+   </section>
+   <section id="soluciones" class="section" aria-labelledby="solutions-title">
+    <div class="shell">
+     <p data-template-id="solutions-eyebrow" class="canva-text eyebrow reveal">Plataforma integral</p>
+     <h2 id="solutions-title" data-template-id="solutions-title" class="canva-text section-title reveal">Soluciones</h2>
+     <p data-template-id="solutions-intro" class="canva-text section-intro reveal">Herramientas conectadas para programar, ejecutar y dar seguimiento a todo el ciclo presupuestal de tu entidad.</p>
+     <div class="solutions-grid stagger">
+      <article data-template-id="solution-dashboard-card" class="canva-card solution-card glass reveal" style="--i: 0">
+       <div class="solution-top">
+        <div class="large-icon"><i data-lucide="layout-dashboard"></i>
+        </div>
+        <h3 data-template-id="solution-dashboard-title" class="canva-text">Tablero de ejecución</h3>
+       </div>
+       <p data-template-id="solution-dashboard-copy" class="canva-text">Avance de ejecución vs. avance esperado; PIM, certificado, compromiso, devengado y girado; embudo, curva mensual, semáforo por meta y lista “Requieren atención”. Compatible con Consulta Amigable y datos abiertos del MEF. Exporta a Excel.</p>
+       <div class="detail-line"></div>
+       <div class="mini" aria-hidden="true"><b style="--h:42%"></b><b style="--h:68%"></b><b style="--h:57%"></b><b style="--h:83%"></b><b style="--h:100%"></b>
+       </div>
+      </article>
+      <article data-template-id="solution-forecast-card" class="canva-card solution-card glass reveal" style="--i: 1">
+       <div class="solution-top">
+        <div class="large-icon"><i data-lucide="calendar-range"></i>
+        </div>
+        <h3 data-template-id="solution-forecast-title" class="canva-text">Previsión Presupuestal</h3>
+       </div>
+       <p data-template-id="solution-forecast-copy" class="canva-text">Previsiones multianuales por unidad orgánica, techos por año con alertas, consolidado automático y exportación a Excel.</p>
+       <div class="detail-line"></div>
+       <div class="mini mini-years" aria-hidden="true"><span>2026</span><i data-lucide="arrow-right"></i><span>2027</span><i data-lucide="arrow-right"></i><span>2028</span>
+       </div>
+      </article>
+      <article data-template-id="solution-contractors-card" class="canva-card solution-card glass reveal" style="--i: 2">
+       <div class="solution-top">
+        <div class="large-icon"><i data-lucide="users-round"></i>
+        </div>
+        <h3 data-template-id="solution-contractors-title" class="canva-text">Gestión de locadores</h3>
+       </div>
+       <p data-template-id="solution-contractors-copy" class="canva-text">Control integral del padrón de locadores: quién continúa, quién sale y quién ingresa; meses de disponibilidad presupuestal de cada uno; altas, bajas y reemplazos en un clic; y, como complemento, seguimiento de entregables.</p>
+       <div class="detail-line"></div>
+       <div class="mini mini-states" aria-hidden="true"><span>Continúa</span><span>Sale</span><span>Ingresa</span>
+       </div>
+      </article>
+      <article data-template-id="solution-poi-card" class="canva-card solution-card glass reveal" style="--i: 3">
+       <div class="solution-top">
+        <div class="large-icon"><i data-lucide="calendar-check-2"></i>
+        </div>
+        <h3 data-template-id="solution-poi-title" class="canva-text">POI Multianual</h3><span data-template-id="solution-poi-badge" class="canva-tag badge">Nuevo</span>
+       </div>
+       <p data-template-id="solution-poi-copy" class="canva-text">Programación y reprogramación financiera del POI por unidad orgánica, detalle mensual con explicación cualitativa, clasificadores vinculados a la secuencia funcional y aprobación de la OPP.</p>
+       <div class="detail-line"></div>
+       <div class="mini mini-months" aria-hidden="true"><span>ENE</span><span>FEB</span><span>MAR</span><span>ABR</span><span>MAY</span>
+       </div>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section id="niveles" class="section service-section" aria-labelledby="levels-title">
+    <div class="shell">
+     <p data-template-id="levels-eyebrow" class="canva-text eyebrow reveal">Opciones para cada entidad</p>
+     <h2 id="levels-title" data-template-id="levels-title" class="canva-text section-title reveal">Niveles de servicio</h2>
+     <div class="service-grid stagger">
+      <article data-template-id="level-one-card" class="canva-card service-card glass reveal" style="--i: 0"><span data-template-id="level-one-number" class="canva-text service-number">Nivel 1</span>
+       <h3 data-template-id="level-one-title" class="canva-text">Nivel 1 — Esencial</h3>
+       <p data-template-id="level-one-copy" class="canva-text">Aplicación lista en el navegador, carga del Excel del SIAF, tableros y reportes, exportación a Excel, soporte por WhatsApp.</p><a href="#contacto" data-template-id="level-one-button" class="canva-button action secondary small-action">Solicita una demo</a>
+      </article>
+      <article data-template-id="level-two-card" class="canva-card service-card glass reveal" style="--i: 1"><span data-template-id="level-two-number" class="canva-text service-number">Nivel 2</span>
+       <h3 data-template-id="level-two-title" class="canva-text">Nivel 2 — Profesional</h3>
+       <p data-template-id="level-two-copy" class="canva-text">Multiusuario en línea con base de datos, acceso por usuario y unidad orgánica, flujos de aprobación, alertas por correo o WhatsApp, ayudas memoria automáticas, logo de la entidad, capacitación.</p><a href="#contacto" data-template-id="level-two-button" class="canva-button action secondary small-action">Solicita una demo</a>
+      </article>
+      <article data-template-id="level-three-card" class="canva-card service-card featured glass reveal" style="--i: 2"><span data-template-id="level-three-badge" class="canva-tag service-badge">Más completo</span><span data-template-id="level-three-number" class="canva-text service-number">Nivel 3</span>
+       <h3 data-template-id="level-three-title" class="canva-text">Nivel 3 — Inteligente con IA</h3>
+       <p data-template-id="level-three-copy" class="canva-text">Chatbot local automatizado con inteligencia artificial instalado en la entidad, que responde preguntas en lenguaje natural (por ejemplo “¿cuánto falta devengar en la meta 0012?”), genera informes y ayudas memoria, envía alertas proactivas, se integra con datos del SIAF/MEF y admite desarrollos a medida.</p><a href="#contacto" data-template-id="level-three-button" class="canva-button action primary small-action">Solicita una demo</a>
+      </article>
+     </div>
+     <p data-template-id="pricing-note" class="canva-text pricing-note">Precio según nivel y tamaño de la entidad — Consúltanos</p>
+    </div>
+   </section>
+   <section id="como-funciona" class="section" aria-labelledby="how-title">
+    <div class="shell">
+     <p data-template-id="how-eyebrow" class="canva-text eyebrow reveal">Implementación clara</p>
+     <h2 id="how-title" data-template-id="how-title" class="canva-text section-title reveal">Cómo funciona</h2>
+     <div class="steps stagger">
+      <div class="step reveal" style="--i:0">
+       <div class="step-icon"><i data-lucide="layers-3"></i>
+       </div><span data-template-id="step-one-number" class="canva-text step-index">01</span>
+       <h3 data-template-id="step-one-title" class="canva-text">Elige la solución y el nivel</h3>
+      </div>
+      <div class="step reveal" style="--i:1">
+       <div class="step-icon"><i data-lucide="settings-2"></i>
+       </div><span data-template-id="step-two-number" class="canva-text step-index">02</span>
+       <h3 data-template-id="step-two-title" class="canva-text">La adaptamos a tu entidad</h3>
+      </div>
+      <div class="step reveal" style="--i:2">
+       <div class="step-icon"><i data-lucide="chart-no-axes-combined"></i>
+       </div><span data-template-id="step-three-number" class="canva-text step-index">03</span>
+       <h3 data-template-id="step-three-title" class="canva-text">Decides con datos al día</h3>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="section audience" aria-labelledby="audience-title">
+    <div class="shell">
+     <p data-template-id="audience-eyebrow" class="canva-text eyebrow reveal">Pensado para tu equipo</p>
+     <h2 id="audience-title" data-template-id="audience-title" class="canva-text section-title reveal">Para quién</h2>
+     <div class="audience-grid stagger">
+      <div class="audience-card reveal" style="--i:0"><i data-lucide="building-2"></i><strong data-template-id="audience-opp" class="canva-text">OPP</strong>
+      </div>
+      <div class="audience-card reveal" style="--i:1"><i data-lucide="briefcase-business"></i><strong data-template-id="audience-admin" class="canva-text">Administración</strong>
+      </div>
+      <div class="audience-card reveal" style="--i:2"><i data-lucide="boxes"></i><strong data-template-id="audience-logistics" class="canva-text">Logística</strong>
+      </div>
+      <div class="audience-card reveal" style="--i:3"><i data-lucide="chart-column-increasing"></i><strong data-template-id="audience-budget" class="canva-text">Especialistas en presupuesto</strong>
+      </div>
+      <div class="audience-card reveal" style="--i:4"><i data-lucide="trending-up"></i><strong data-template-id="audience-investments" class="canva-text">Especialistas en inversiones</strong>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="preguntas" class="section" aria-labelledby="faq-title">
+    <div class="shell">
+     <p class="eyebrow reveal">Resolvemos tus dudas</p>
+     <h2 id="faq-title" class="section-title reveal">Preguntas frecuentes</h2>
+     <div class="faq-list">
+      <details class="faq-item glass reveal"><summary>¿Necesito instalar algo?</summary><p>En el Nivel 1 no: la aplicación funciona en el navegador y solo cargas el Excel del SIAF. En los niveles 2 y 3 coordinamos contigo la instalación en tu entidad.</p></details>
+      <details class="faq-item glass reveal"><summary>¿De dónde salen los datos?</summary><p>De la información que tu entidad ya usa: el Excel del SIAF, la Consulta Amigable y los datos abiertos del MEF. No tienes que digitar nada de nuevo.</p></details>
+      <details class="faq-item glass reveal"><summary>¿Mis datos salen de la entidad?</summary><p>No. Ejecutia está pensado para que la información se quede en tu entidad. En el Nivel 3, el asistente con inteligencia artificial también se instala de forma local.</p></details>
+      <details class="faq-item glass reveal"><summary>¿Se puede adaptar a mi entidad?</summary><p>Sí. Ajustamos las metas, unidades orgánicas, reportes y el logo a la realidad de tu entidad, y en el Nivel 3 hacemos desarrollos a medida.</p></details>
+      <details class="faq-item glass reveal"><summary>¿Cuánto cuesta?</summary><p>Depende del nivel y del tamaño de la entidad. Escríbenos por WhatsApp y te preparamos una propuesta con una demo gratuita.</p></details>
+     </div>
+    </div>
+   </section>
+   <section id="contacto" class="cta-section" aria-labelledby="cta-title">
+    <div class="shell">
+     <div data-template-id="cta-panel" class="canva-banner cta-panel reveal">
+      <h2 id="cta-title" data-template-id="cta-title" class="canva-text">Solicita tu demo gratuita</h2>
+      <p data-template-id="cta-copy" class="canva-text">Conoce cómo Ejecutia puede adaptarse a la realidad de tu entidad.</p><a href="https://wa.me/51954822173?text=Hola%2C%20quiero%20solicitar%20una%20demo%20de%20Ejecutia." target="_blank" rel="noopener noreferrer" data-template-id="cta-whatsapp" class="canva-button action" aria-label="Escríbenos por WhatsApp">
+       <svg aria-hidden="true"><use href="#whatsapp-symbol"></use>
+       </svg><span data-template-id="cta-whatsapp-text" class="canva-text">Escríbenos por WhatsApp</span></a>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer class="footer" data-template-id="footer-surface">
+   <div class="shell footer-inner">
+    <a class="brand" href="#inicio" aria-label="Ejecutia, volver al inicio">
+     <svg class="brand-mark" aria-hidden="true"><use href="#brand-symbol"></use>
+     </svg><span><strong data-template-id="footer-logo" class="canva-text">Ejecutia</strong><small data-template-id="footer-tagline" class="canva-text">Programa, ejecuta y controla, todo en un solo lugar</small></span></a>
+    <div class="footer-contact"><a href="https://wa.me/51954822173?text=Hola%2C%20quiero%20solicitar%20una%20demo%20de%20Ejecutia." target="_blank" rel="noopener noreferrer" class="canva-link">Escríbenos por WhatsApp</a>
+     <div data-template-id="footer-copyright" class="canva-text copyright">© 2026 Ejecutia. Todos los derechos reservados.</div>
+    </div>
+   </div>
+  </footer>
+  <a class="wa-float" href="https://wa.me/51954822173?text=Hola%2C%20quiero%20solicitar%20una%20demo%20de%20Ejecutia." target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp"><svg aria-hidden="true"><use href="#whatsapp-symbol"></use></svg></a>
+  <script>
+    if (window.lucide) lucide.createIcons();
+    const menuButton = document.getElementById('menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    function closeMenu() {
+      mobileNav.hidden = true;
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Abrir menú de navegación');
+    }
+    menuButton.addEventListener('click', () => {
+      const opening = !mobileNav.hidden;
+      mobileNav.hidden = opening;
+      menuButton.setAttribute('aria-expanded', String(!opening));
+      menuButton.setAttribute('aria-label', opening ? 'Abrir menú de navegación' : 'Cerrar menú de navegación');
+    });
+    mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !mobileNav.hidden) { closeMenu(); menuButton.focus(); }
+    });
+    window.addEventListener('resize', () => { if (window.innerWidth > 800) closeMenu(); });
+    const progress = document.getElementById('scroll-progress');
+    let scrollScheduled = false;
+    function updateProgress() {
+      const remaining = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (remaining > 0 ? Math.min(100, window.scrollY / remaining * 100) : 100) + '%';
+      scrollScheduled = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!scrollScheduled) { scrollScheduled = true; requestAnimationFrame(updateProgress); }
+    }, {passive:true});
+    updateProgress();
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let counted = false;
+    function animateCounts() {
+      if (counted) return;
+      counted = true;
+      if (reducedMotion) return;
+      const start = performance.now(), duration = 1250;
+      const four = document.getElementById('count-solutions');
+      const hundred = document.getElementById('count-language');
+      function frame(now) {
+        const ratio = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - ratio, 3);
+        four.textContent = String(Math.round(eased * 4));
+        hundred.textContent = Math.round(eased * 100) + '%';
+        if (ratio < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+    const reveals = document.querySelectorAll('.reveal, .steps, .dashboard');
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('visible');
+          if (entry.target.closest('.metrics')) animateCounts();
+          observer.unobserve(entry.target);
+        });
+      }, {threshold:.12, rootMargin:'0px 0px -25px 0px'});
+      reveals.forEach(el => observer.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('visible'));
+      animateCounts();
+    }
+  </script>
+ 
+</body></html>
