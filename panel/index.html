@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bandeja WhatsApp · Ejecutia y Bellas</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --panel:#fff; --line:#e3e7ec; --text:#1d2733; --muted:#6b7785;
+    --brand:#0f5c8c; --brand-2:#e8f1f8; --me:#dff3e4; --bot:#eef2ff; --cli:#fff; --warn:#b45309; --warn-bg:#fff4e5;
+    --ejecutia:#0f5c8c; --ejecutia-bg:#e8f1f8; --bellas:#b83280; --bellas-bg:#fdeef6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);height:100dvh;display:flex;flex-direction:column}
+  header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--brand);color:#fff}
+  header h1{font-size:16px;margin:0;font-weight:600;flex:1}
+  header button{background:transparent;color:#fff;border:1px solid #ffffff66;border-radius:6px;padding:5px 10px;cursor:pointer}
+  button{font:inherit}
+  #login{max-width:340px;margin:12vh auto;background:var(--panel);padding:24px;border-radius:12px;border:1px solid var(--line)}
+  #login h2{margin:0 0 14px;font-size:18px}
+  #login input{width:100%;padding:10px;margin:6px 0;border:1px solid var(--line);border-radius:8px;font:inherit}
+  #login button{width:100%;padding:10px;margin-top:8px;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+  .err{color:#b91c1c;font-size:13px;min-height:18px;margin-top:6px}
+  #app{flex:1;display:none;min-height:0}
+  #lado{width:340px;border-right:1px solid var(--line);background:var(--panel);overflow-y:auto}
+  #tabs{display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
+  #tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 8px;font-size:13px;cursor:pointer;color:var(--muted)}
+  #tabs button.on{background:var(--text);border-color:var(--text);color:#fff}
+  #tabs button[data-n="ejecutia"].on{background:var(--ejecutia);border-color:var(--ejecutia)}
+  #tabs button[data-n="bellas"].on{background:var(--bellas);border-color:var(--bellas)}
+  #tabs .c{font-size:11px;margin-left:4px;background:#16a34a;color:#fff;border-radius:999px;padding:0 6px}
+  .conv{padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 8px}
+  .conv:hover{background:#f8fafc}
+  .conv.sel{background:var(--brand-2)}
+  .conv .n{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .conv .t{font-size:12px;color:var(--muted)}
+  .conv .u{grid-column:1/2;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .conv .b{justify-self:end;display:flex;gap:4px;align-items:center}
+  .pill{font-size:11px;border-radius:999px;padding:1px 7px}
+  .unread{background:#16a34a;color:#fff}
+  .need{background:var(--warn-bg);color:var(--warn)}
+  .neg{font-size:10px;font-weight:600;border-radius:4px;padding:0 5px;margin-right:4px;vertical-align:1px}
+  .neg.ejecutia{background:var(--ejecutia-bg);color:var(--ejecutia)}
+  .neg.bellas{background:var(--bellas-bg);color:var(--bellas)}
+  #chat{flex:1;display:flex;flex-direction:column;min-width:0}
+  #cab{padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  #cab .n{font-weight:600;flex:1}
+  #cab label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer}
+  #msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .m{max-width:72%;padding:8px 12px;border-radius:10px;border:1px solid var(--line);white-space:pre-wrap;word-wrap:break-word}
+  .m small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+  .cliente{background:var(--cli);align-self:flex-start}
+  .bot{background:var(--bot);align-self:flex-end}
+  .renee{background:var(--me);align-self:flex-end}
+  #env{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--panel)}
+  #env textarea{flex:1;resize:none;height:44px;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+  #env button{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:0 18px;cursor:pointer}
+  #env button:disabled{opacity:.5;cursor:default}
+  .vacio{margin:auto;color:var(--muted);text-align:center;padding:20px}
+  #aviso{font-size:13px;color:#b91c1c;padding:0 12px 8px;background:var(--panel)}
+  #volver{display:none}
+  #demos:empty{display:none}
+  #demos{border-bottom:2px solid var(--line);background:#fbfcfd}
+  #demos h3{margin:0;padding:10px 14px 4px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .dm{margin:6px 10px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px}
+  .dm .t1{font-weight:600;font-size:14px}
+  .dm .t2{color:var(--muted);margin:2px 0 6px}
+  .dm .res{white-space:pre-wrap;margin:6px 0;background:#f6f8fa;border-radius:6px;padding:6px 8px}
+  .dm .acc{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .dm .acc a,.dm .acc button{font-size:13px;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--text);text-decoration:none}
+  .dm .acc .ok{background:#16a34a;border-color:#16a34a;color:#fff}
+  .dm .acc .no{color:#b91c1c}
+  .dm select{width:100%;font:inherit;font-size:13px;padding:5px;border:1px solid var(--line);border-radius:6px}
+  .dm .err{color:#b91c1c}
+  @media (max-width:720px){
+    #lado{width:100%}
+    #app.viendo #lado{display:none}
+    #app:not(.viendo) #chat{display:none}
+    #volver{display:inline-block}
+    .m{max-width:88%}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bandeja de WhatsApp</h1>
+  <button id="salir" hidden>Salir</button>
+</header>
+
+<form id="login">
+  <h2>Ingresar</h2>
+  <input id="email" type="email" placeholder="Correo" autocomplete="username" required>
+  <input id="clave" type="password" placeholder="Contraseña" autocomplete="current-password" required>
+  <button type="submit">Entrar</button>
+  <div class="err" id="loginErr"></div>
+</form>
+
+<div id="app">
+  <aside id="lado">
+    <div id="tabs"></div>
+    <div id="demos"></div>
+    <div id="lista"></div>
+  </aside>
+  <section id="chat">
+    <div class="vacio">Elige una conversación</div>
+  </section>
+</div>
+
+<script type="module">
+// ⚙️ CONFIGURACIÓN: datos públicos del proyecto Supabase (Settings > API). No son secretos.
+const SUPABASE_URL = "https://kchzqqnfjytplxlresjd.supabase.co"; // proyecto radar-mercados
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtjaHpxcW5manl0cGx4bHJlc2pkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM3NTg3MjEsImV4cCI6MjEwOTMzNDcyMX0.3DpHHEFJ6-hxpjmb3EXDCFB-gdXUbv-Ehi7HLh64q5o";
+
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+// Abre la página con ?demo para verla con conversaciones de ejemplo (no toca datos reales ni envía nada).
+const DEMO = new URLSearchParams(location.search).has("demo");
+const sb = DEMO ? clienteDemo() : createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+function clienteDemo() {
+  const hace = (min) => new Date(Date.now() - min * 60000).toISOString();
+  const T = {
+    wa_negocios: [{ id: "ejecutia", nombre: "Ejecutia" }, { id: "bellas", nombre: "Bellas" }],
+    wa_conversaciones: [
+      { negocio: "ejecutia", wa_id: "51987111222", nombre: "Carla Mendoza · Municipalidad de Surco", bot_activo: true, requiere_renee: false, no_leidos: 2, ultimo_mensaje: "Perfecto, Carla. Estoy preparando tu demo con los datos de tu municipalidad.", ultimo_at: hace(4) },
+      { negocio: "bellas", wa_id: "51944777888", nombre: "Rosa Huamán", bot_activo: true, requiere_renee: true, no_leidos: 1, ultimo_mensaje: "¡Gracias, Rosa! El equipo te confirma el total y la entrega en un momento. 💕", ultimo_at: hace(12) },
+      { negocio: "ejecutia", wa_id: "51956333444", nombre: "Jorge Quispe · GORE Cusco", bot_activo: true, requiere_renee: false, no_leidos: 0, ultimo_mensaje: "No, en el Nivel 1 no necesitas instalar nada: funciona en el navegador.", ultimo_at: hace(48) },
+      { negocio: "ejecutia", wa_id: "51912555666", nombre: "Lucía Paredes", bot_activo: false, requiere_renee: false, no_leidos: 0, ultimo_mensaje: "Gracias, quedo atenta a la propuesta.", ultimo_at: hace(60 * 26) },
+    ],
+    wa_mensajes: [
+      { negocio: "ejecutia", wa_id: "51987111222", autor: "cliente", texto: "Hola, vi su página. ¿El tablero funciona con el Excel del SIAF?", creado_at: hace(9) },
+      { negocio: "ejecutia", wa_id: "51987111222", autor: "bot", texto: "¡Hola! Sí 🙂 El *Tablero de ejecución* carga el Excel del SIAF y te muestra PIM, certificado, devengado y girado, con semáforo por meta. ¿Te preparo una demo con los datos reales de tu entidad?", creado_at: hace(9) },
+      { negocio: "ejecutia", wa_id: "51987111222", autor: "cliente", texto: "Sí. Municipalidad de Santiago de Surco, soy Carla Mendoza, especialista en presupuesto.", creado_at: hace(5) },
+      { negocio: "ejecutia", wa_id: "51987111222", autor: "bot", texto: "Perfecto, Carla. Estoy preparando tu demo con los datos de tu municipalidad.", creado_at: hace(4) },
+      { negocio: "bellas", wa_id: "51944777888", autor: "cliente", texto: "Hola Bellas 👋 Quiero hacer este pedido:\n• Set de regalo Ballet Rosa – 9 piezas x1\n• Labial Cristal de Hielo (Tono 02) x2", creado_at: hace(15) },
+      { negocio: "bellas", wa_id: "51944777888", autor: "bot", texto: "¡Hola! Qué lindo pedido 💕 Para coordinarlo, ¿me dices tu *nombre*, *distrito y dirección* y si pagas con Yape, Plin, transferencia o contraentrega?", creado_at: hace(15) },
+      { negocio: "bellas", wa_id: "51944777888", autor: "cliente", texto: "Rosa Huamán, Los Olivos, Av. Universitaria 1234. Pago con Yape.", creado_at: hace(13) },
+      { negocio: "bellas", wa_id: "51944777888", autor: "bot", texto: "¡Gracias, Rosa! El equipo te confirma el total y la entrega en un momento. 💕", creado_at: hace(12) },
+      { negocio: "ejecutia", wa_id: "51956333444", autor: "cliente", texto: "Buenas tardes, ¿hay que instalar algo en nuestras PCs?", creado_at: hace(49) },
+      { negocio: "ejecutia", wa_id: "51956333444", autor: "bot", texto: "No, en el Nivel 1 no necesitas instalar nada: funciona en el navegador.", creado_at: hace(48) },
+      { negocio: "ejecutia", wa_id: "51912555666", autor: "cliente", texto: "¿Me pueden enviar una cotización del Nivel 2 para 15 usuarios?", creado_at: hace(60 * 27) },
+      { negocio: "ejecutia", wa_id: "51912555666", autor: "bot", texto: "¡Claro! El equipo te preparará la propuesta y te escribirá pronto.", creado_at: hace(60 * 27) },
+      { negocio: "ejecutia", wa_id: "51912555666", autor: "renee", texto: "Hola Lucía, soy Renee de Ejecutia. Te envío la propuesta hoy en la tarde.", creado_at: hace(60 * 26.5) },
+      { negocio: "ejecutia", wa_id: "51912555666", autor: "cliente", texto: "Gracias, quedo atenta a la propuesta.", creado_at: hace(60 * 26) },
+    ],
+    wa_demos: [
+      { id: "d1", negocio: "ejecutia", wa_id: "51987111222", entidad_texto: "Municipalidad de Santiago de Surco", contacto: "Carla Mendoza", cargo: "Especialista en presupuesto", estado: "lista",
+        ejecutora: "Municipalidad Distrital de Santiago de Surco", link: "#", vence_at: hace(-60 * 24 * 5), creado_at: hace(3),
+        resumen: "📊 Al 29/11/2026: PIM S/ 412,6 millones y devengado S/ 301,9 millones (*73,2 %* de avance).\n🔴 14 de 96 metas van por debajo del 50 %: en el tablero verás cuáles." },
+      { id: "d2", negocio: "ejecutia", wa_id: "51956333444", entidad_texto: "GORE Cusco", contacto: "Jorge Quispe", cargo: "Jefe de OPP", estado: "revisar", creado_at: hace(30),
+        error: "No estoy seguro de la entidad: elige la correcta.",
+        candidatos: [
+          { sec_ejec: "1063", nombre: "REGION CUSCO-SEDE CENTRAL", pliego: "GOBIERNO REGIONAL DEL DEPARTAMENTO DE CUSCO" },
+          { sec_ejec: "1066", nombre: "REGION CUSCO-SALUD", pliego: "GOBIERNO REGIONAL DEL DEPARTAMENTO DE CUSCO" },
+          { sec_ejec: "1065", nombre: "REGION CUSCO-EDUCACION", pliego: "GOBIERNO REGIONAL DEL DEPARTAMENTO DE CUSCO" },
+        ] },
+    ],
+  };
+  const consulta = (tabla) => {
+    const filtros = [];
+    let cambios = null;
+    const q = {
+      select: () => q, order: () => q,
+      eq: (col, val) => { filtros.push([col, val]); return q; },
+      in: (col, vals) => { filtros.push([col, vals]); return q; },
+      update: (v) => { cambios = v; return q; },
+      then: (ok) => {
+        const filas = T[tabla].filter((f) => filtros.every(([c, v]) => Array.isArray(v) ? v.includes(f[c]) : f[c] === v));
+        if (cambios) filas.forEach((f) => Object.assign(f, cambios));
+        if (cambios && tabla === "wa_conversaciones") setTimeout(() => cargarConvs(), 0);
+        ok({ data: tabla === "wa_conversaciones" ? [...filas].sort((a, b) => b.ultimo_at.localeCompare(a.ultimo_at)) : filas, error: null });
+      },
+    };
+    return q;
+  };
+  return {
+    from: consulta,
+    auth: { onAuthStateChange: (cb) => setTimeout(() => cb("SIGNED_IN", {}), 0), signInWithPassword: async () => ({}), signOut: async () => {} },
+    channel: () => ({ on() { return this; }, subscribe() { return this; } }),
+    functions: {
+      invoke: async (nombreFn, { body }) => {
+        if (nombreFn === "gestionar-demo") {
+          const d = T.wa_demos.find((x) => x.id === body.id);
+          if (body.accion === "aprobar") {
+            d.estado = "enviada";
+            const m = { negocio: d.negocio, wa_id: d.wa_id, autor: "bot", texto: `¡Tu demo de *Ejecutia* está lista! 🎉\n\n${d.link}\n\n${d.resumen}`, creado_at: new Date().toISOString() };
+            T.wa_mensajes.push(m);
+            if (esActual(m)) agregarMsg(m, true);
+          } else if (body.accion === "rechazar") d.estado = "rechazada";
+          else Object.assign(d, { estado: "procesando", sec_ejec: body.sec_ejec, ejecutora: body.ejecutora });
+          cargarDemos();
+          return { data: { ok: true }, error: null };
+        }
+        const m = { negocio: body.negocio, wa_id: body.wa_id, autor: "renee", texto: body.texto, creado_at: new Date().toISOString() };
+        T.wa_mensajes.push(m);
+        const c = T.wa_conversaciones.find((x) => x.negocio === body.negocio && x.wa_id === body.wa_id);
+        Object.assign(c, { bot_activo: false, requiere_renee: false, ultimo_mensaje: body.texto, ultimo_at: m.creado_at });
+        agregarMsg(m, true);
+        cargarConvs();
+        return { data: { ok: true }, error: null };
+      },
+    },
+  };
+}
+if (DEMO) document.querySelector("header h1").textContent += " · DEMOSTRACIÓN (datos de ejemplo)";
+
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const hora = (iso) => {
+  const d = new Date(iso), hoy = new Date();
+  return d.toDateString() === hoy.toDateString()
+    ? d.toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" })
+    : d.toLocaleDateString("es-PE", { day: "2-digit", month: "short" }) + " " + d.toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" });
+};
+
+// Una conversación se identifica por negocio + número del cliente.
+let negocios = [], convs = [], filtro = localStorage.getItem("bandeja_filtro") || "todos";
+let actual = null; // { negocio, wa_id }
+const esActual = (x) => !!actual && x.negocio === actual.negocio && x.wa_id === actual.wa_id;
+const nombreNegocio = (id) => negocios.find((n) => n.id === id)?.nombre ?? id;
+
+// ---------- Sesión ----------
+$("#login").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("#loginErr").textContent = "";
+  const { error } = await sb.auth.signInWithPassword({ email: $("#email").value, password: $("#clave").value });
+  if (error) $("#loginErr").textContent = "Correo o contraseña incorrectos.";
+});
+$("#salir").onclick = () => sb.auth.signOut();
+
+sb.auth.onAuthStateChange((_ev, sesion) => {
+  const dentro = !!sesion;
+  $("#login").style.display = dentro ? "none" : "block";
+  $("#app").style.display = dentro ? "flex" : "none";
+  $("#salir").hidden = !dentro;
+  if (dentro) iniciar();
+});
+
+// ---------- Datos ----------
+let iniciado = false;
+async function iniciar() {
+  if (iniciado) return;
+  iniciado = true;
+  const { data } = await sb.from("wa_negocios").select("id, nombre").order("id");
+  negocios = data ?? [];
+  await Promise.all([cargarConvs(), cargarDemos()]);
+  sb.channel("bandeja")
+    .on("postgres_changes", { event: "*", schema: "public", table: "wa_conversaciones" }, cargarConvs)
+    .on("postgres_changes", { event: "*", schema: "public", table: "wa_demos" }, cargarDemos)
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "wa_mensajes" }, (p) => {
+      if (esActual(p.new)) agregarMsg(p.new, true);
+    })
+    .subscribe();
+}
+
+// ---------- Pestañas por negocio ----------
+function pintarTabs() {
+  const sinLeer = (id) => convs.filter((c) => (id === "todos" || c.negocio === id) && c.no_leidos).length;
+  const tabs = [{ id: "todos", nombre: "Todos" }, ...negocios];
+  $("#tabs").innerHTML = tabs.map((t) => {
+    const n = sinLeer(t.id);
+    return `<button data-n="${esc(t.id)}" class="${filtro === t.id ? "on" : ""}">${esc(t.nombre)}${n ? `<span class="c">${n}</span>` : ""}</button>`;
+  }).join("");
+  $("#tabs").querySelectorAll("button").forEach((b) => b.onclick = () => {
+    filtro = b.dataset.n;
+    localStorage.setItem("bandeja_filtro", filtro);
+    pintarTabs(); pintarDemos(); pintarLista();
+  });
+}
+
+// ---------- Demos personalizadas (Ejecutia) ----------
+const ACTIVAS = ["pendiente", "procesando", "revisar", "lista", "error"];
+let demos = [];
+async function cargarDemos() {
+  const { data, error } = await sb.from("wa_demos")
+    .select("id, negocio, wa_id, entidad_texto, contacto, cargo, estado, ejecutora, candidatos, link, resumen, error, vence_at, creado_at")
+    .in("estado", ACTIVAS).order("creado_at");
+  if (error) return console.error(error);
+  demos = data ?? [];
+  pintarDemos();
+}
+
+function pintarDemos() {
+  const caja = $("#demos");
+  const visibles = demos.filter((d) => filtro === "todos" || d.negocio === filtro);
+  if (!visibles.length) { caja.innerHTML = ""; return; }
+  const fecha = (iso) => new Date(iso).toLocaleDateString("es-PE", { day: "2-digit", month: "2-digit" });
+  caja.innerHTML = `<h3>Demos de Ejecutia (${visibles.length})</h3>` + visibles.map((d) => {
+    const quien = `${esc(d.contacto || "")}${d.cargo ? " · " + esc(d.cargo) : ""}`;
+    let cuerpo = "";
+    if (d.estado === "pendiente" || d.estado === "procesando") {
+      cuerpo = `<div class="t1">⏳ Preparando: ${esc(d.ejecutora || d.entidad_texto)}</div><div class="t2">${quien} · tarda unos minutos</div>`;
+    } else if (d.estado === "revisar") {
+      const ops = (d.candidatos || []).map((c) =>
+        `<option value="${esc(c.sec_ejec)}" data-n="${esc(c.nombre)}">${esc(c.nombre)}${c.pliego ? " — " + esc(c.pliego) : ""}</option>`).join("");
+      cuerpo = `<div class="t1">❓ ¿Qué entidad es «${esc(d.entidad_texto)}»?</div><div class="t2">${quien}</div>
+        <select id="sel-${d.id}">${ops}</select>
+        <div class="acc"><button class="ok" data-a="elegir" data-id="${d.id}">Usar esta entidad</button>
+        <button class="no" data-a="rechazar" data-id="${d.id}">Descartar</button></div>`;
+    } else if (d.estado === "lista") {
+      cuerpo = `<div class="t1">✅ Lista: ${esc(d.ejecutora)}</div><div class="t2">${quien}${d.vence_at ? " · vence " + fecha(d.vence_at) : ""}</div>
+        <div class="res">${esc(d.resumen || "")}</div>
+        <div class="acc"><a href="${esc(d.link)}" target="_blank" rel="noopener">👁 Ver demo</a>
+        <button class="ok" data-a="aprobar" data-id="${d.id}">Aprobar y enviar</button>
+        <button class="no" data-a="rechazar" data-id="${d.id}">Rechazar</button></div>`;
+    } else {
+      cuerpo = `<div class="t1">⚠️ No se pudo: ${esc(d.entidad_texto)}</div><div class="t2 err">${esc(d.error || "")}</div>
+        <div class="acc"><button data-a="reintentar" data-id="${d.id}">Reintentar</button>
+        <button class="no" data-a="rechazar" data-id="${d.id}">Descartar</button></div>`;
+    }
+    return `<div class="dm" data-neg="${esc(d.negocio)}" data-wa="${esc(d.wa_id)}">${cuerpo}<div class="err" id="msg-${d.id}"></div></div>`;
+  }).join("");
+
+  caja.querySelectorAll(".dm").forEach((el) => el.addEventListener("click", (e) => {
+    if (e.target.closest("button, a, select")) return;
+    abrir(el.dataset.neg, el.dataset.wa);
+  }));
+  caja.querySelectorAll("button[data-a]").forEach((b) => b.onclick = () => accionDemo(b.dataset.a, b.dataset.id, b));
+}
+
+async function accionDemo(accion, id, boton) {
+  if (accion === "aprobar" && !confirm("¿Enviar el link de la demo al cliente por WhatsApp?")) return;
+  if (accion === "rechazar" && !confirm("¿Descartar esta demo? El cliente no recibirá nada.")) return;
+  const body = { id, accion };
+  if (accion === "elegir") {
+    const s = $(`#sel-${id}`);
+    body.sec_ejec = s.value;
+    body.ejecutora = s.selectedOptions[0]?.dataset.n || "";
+  }
+  boton.disabled = true;
+  const { data, error } = await sb.functions.invoke("gestionar-demo", { body });
+  boton.disabled = false;
+  if (error || data?.error) {
+    let msg = data?.error;
+    try { msg = msg || (await error.context.json()).error; } catch {}
+    const el = $(`#msg-${id}`);
+    if (el) el.textContent = msg || "Error de conexión";
+    return;
+  }
+  cargarDemos();
+}
+
+// ---------- Conversaciones ----------
+async function cargarConvs() {
+  const { data, error } = await sb.from("wa_conversaciones").select("*").order("ultimo_at", { ascending: false });
+  if (error) return console.error(error);
+  convs = data ?? [];
+  pintarTabs();
+  pintarLista();
+  if (actual) pintarCabecera();
+}
+
+function pintarLista() {
+  const l = $("#lista");
+  const visibles = convs.filter((c) => filtro === "todos" || c.negocio === filtro);
+  if (!visibles.length) { l.innerHTML = '<div class="vacio">Aún no hay mensajes.</div>'; return; }
+  l.innerHTML = visibles.map((c) => `
+    <div class="conv ${esActual(c) ? "sel" : ""}" data-neg="${esc(c.negocio)}" data-id="${esc(c.wa_id)}">
+      <div class="n">${filtro === "todos" ? `<span class="neg ${esc(c.negocio)}">${esc(nombreNegocio(c.negocio))}</span>` : ""}${esc(c.nombre || "+" + c.wa_id)}</div>
+      <div class="t">${hora(c.ultimo_at)}</div>
+      <div class="u">${c.bot_activo ? "🤖 " : "🙋 "}${esc(c.ultimo_mensaje)}</div>
+      <div class="b">
+        ${c.requiere_renee ? '<span class="pill need">Atender</span>' : ""}
+        ${c.no_leidos ? `<span class="pill unread">${c.no_leidos}</span>` : ""}
+      </div>
+    </div>`).join("");
+  l.querySelectorAll(".conv").forEach((el) => el.onclick = () => abrir(el.dataset.neg, el.dataset.id));
+}
+
+const deConv = (q) => q.eq("negocio", actual.negocio).eq("wa_id", actual.wa_id);
+
+async function abrir(negocio, waId) {
+  actual = { negocio, wa_id: waId };
+  $("#app").classList.add("viendo");
+  $("#chat").innerHTML = `
+    <div id="cab">
+      <button id="volver">←</button>
+      <div class="n"></div>
+      <label><input type="checkbox" id="botChk"> Bot responde</label>
+      <button id="listoBtn" class="pill need" style="border:0;cursor:pointer">Marcar atendido</button>
+    </div>
+    <div id="msgs"></div>
+    <div id="aviso"></div>
+    <form id="env"><textarea id="txt" placeholder="Escribe tu respuesta… (Enter envía, Shift+Enter salto de línea)"></textarea><button id="envBtn">Enviar</button></form>`;
+  $("#volver").onclick = () => { actual = null; $("#app").classList.remove("viendo"); pintarLista(); };
+  // Las consultas de Supabase solo se ejecutan al esperarlas (await).
+  $("#botChk").onchange = async (e) => { await deConv(sb.from("wa_conversaciones").update({ bot_activo: e.target.checked })); };
+  $("#listoBtn").onclick = async () => { await deConv(sb.from("wa_conversaciones").update({ requiere_renee: false })); };
+  $("#env").onsubmit = (e) => { e.preventDefault(); enviar(); };
+  $("#txt").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); enviar(); } };
+  pintarCabecera();
+  pintarLista();
+
+  const { data } = await deConv(sb.from("wa_mensajes").select("*")).order("creado_at");
+  $("#msgs").innerHTML = "";
+  (data ?? []).forEach((m) => agregarMsg(m, false));
+  $("#msgs").scrollTop = 1e9;
+  await deConv(sb.from("wa_conversaciones").update({ no_leidos: 0 }));
+}
+
+function pintarCabecera() {
+  const c = convs.find(esActual);
+  if (!c || !$("#cab")) return;
+  $("#cab .n").innerHTML = `<span class="neg ${esc(c.negocio)}">${esc(nombreNegocio(c.negocio))}</span>${esc(c.nombre || "Sin nombre")} <span style="color:var(--muted);font-weight:400">+${esc(c.wa_id)}</span>`;
+  $("#botChk").checked = c.bot_activo;
+  $("#listoBtn").style.display = c.requiere_renee ? "" : "none";
+}
+
+function agregarMsg(m, bajar) {
+  const box = $("#msgs");
+  if (!box) return;
+  const quien = { cliente: "Cliente", bot: "🤖 Bot", renee: "Tú" }[m.autor];
+  const conFormato = esc(m.texto).replace(/\*([^*\n]+)\*/g, "<b>$1</b>").replace(/_([^_\n]+)_/g, "<i>$1</i>");
+  box.insertAdjacentHTML("beforeend", `<div class="m ${m.autor}">${conFormato}<small>${quien} · ${hora(m.creado_at)}</small></div>`);
+  if (bajar) box.scrollTop = 1e9;
+}
+
+async function enviar() {
+  const texto = $("#txt").value.trim();
+  if (!texto || !actual) return;
+  $("#envBtn").disabled = true; $("#aviso").textContent = "";
+  const { data, error } = await sb.functions.invoke("enviar-respuesta", { body: { ...actual, texto } });
+  $("#envBtn").disabled = false;
+  if (error || data?.error) {
+    let msg = data?.error;
+    try { msg = msg || (await error.context.json()).error; } catch {}
+    $("#aviso").textContent = "No se envió: " + (msg || "error de conexión");
+    return;
+  }
+  $("#txt").value = "";
+}
+</script>
+</body>
+</html>
