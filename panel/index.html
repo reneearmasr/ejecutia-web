@@ -268,12 +268,18 @@ function pintarTabs() {
   });
 }
 
+// ---------- Teléfono del cliente ----------
+// Meta a veces manda solo un código (BSUID, "PE.…") y no el número: entonces usamos el celular que dio el cliente.
+const telDe = (c) => c.telefono || (/^\d+$/.test(c.wa_id) ? c.wa_id : "");
+const telFmt = (t) => !t ? "sin número"
+  : t.length === 11 && t.startsWith("51") ? `+51 ${t.slice(2, 5)} ${t.slice(5, 8)} ${t.slice(8)}` : "+" + t;
+
 // ---------- Demos personalizadas (Ejecutia) ----------
 const ACTIVAS = ["pendiente", "procesando", "revisar", "lista", "error"];
 let demos = [];
 async function cargarDemos() {
   const { data, error } = await sb.from("wa_demos")
-    .select("id, negocio, wa_id, entidad_texto, contacto, cargo, estado, ejecutora, candidatos, link, resumen, error, vence_at, creado_at")
+    .select("id, negocio, wa_id, entidad_texto, contacto, cargo, celular, estado, ejecutora, candidatos, link, resumen, error, vence_at, creado_at")
     .in("estado", ACTIVAS).order("creado_at");
   if (error) return console.error(error);
   demos = data ?? [];
@@ -286,7 +292,7 @@ function pintarDemos() {
   if (!visibles.length) { caja.innerHTML = ""; return; }
   const fecha = (iso) => new Date(iso).toLocaleDateString("es-PE", { day: "2-digit", month: "2-digit" });
   caja.innerHTML = `<h3>Demos de Ejecutia (${visibles.length})</h3>` + visibles.map((d) => {
-    const quien = `${esc(d.contacto || "")}${d.cargo ? " · " + esc(d.cargo) : ""}`;
+    const quien = `${esc(d.contacto || "")}${d.cargo ? " · " + esc(d.cargo) : ""}${d.celular ? " · 📞 " + esc(telFmt(d.celular)) : ""}`;
     let cuerpo = "";
     if (d.estado === "pendiente" || d.estado === "procesando") {
       cuerpo = `<div class="t1">⏳ Preparando: ${esc(d.ejecutora || d.entidad_texto)}</div><div class="t2">${quien} · tarda unos minutos</div>`;
@@ -356,7 +362,7 @@ function pintarLista() {
   if (!visibles.length) { l.innerHTML = '<div class="vacio">Aún no hay mensajes.</div>'; return; }
   l.innerHTML = visibles.map((c) => `
     <div class="conv ${esActual(c) ? "sel" : ""}" data-neg="${esc(c.negocio)}" data-id="${esc(c.wa_id)}">
-      <div class="n">${filtro === "todos" ? `<span class="neg ${esc(c.negocio)}">${esc(nombreNegocio(c.negocio))}</span>` : ""}${esc(c.nombre || "+" + c.wa_id)}</div>
+      <div class="n">${filtro === "todos" ? `<span class="neg ${esc(c.negocio)}">${esc(nombreNegocio(c.negocio))}</span>` : ""}${esc(c.nombre || "Sin nombre")} <span style="color:var(--muted);font-weight:400">· ${esc(telFmt(telDe(c)))}</span></div>
       <div class="t">${hora(c.ultimo_at)}</div>
       <div class="u">${c.bot_activo ? "🤖 " : "🙋 "}${esc(c.ultimo_mensaje)}</div>
       <div class="b">
@@ -401,7 +407,18 @@ async function abrir(negocio, waId) {
 function pintarCabecera() {
   const c = convs.find(esActual);
   if (!c || !$("#cab")) return;
-  $("#cab .n").innerHTML = `<span class="neg ${esc(c.negocio)}">${esc(nombreNegocio(c.negocio))}</span>${esc(c.nombre || "Sin nombre")} <span style="color:var(--muted);font-weight:400">+${esc(c.wa_id)}</span>`;
+  $("#cab .n").innerHTML = `<span class="neg ${esc(c.negocio)}">${esc(nombreNegocio(c.negocio))}</span>${esc(c.nombre || "Sin nombre")} <span style="color:var(--muted);font-weight:400">${esc(telFmt(telDe(c)))}</span>
+    <button id="telBtn" title="Anotar o corregir el celular" style="border:0;background:none;cursor:pointer">✏️</button>`;
+  $("#telBtn").onclick = async () => {
+    const v = prompt("Celular de contacto del cliente:", telDe(c));
+    if (v === null) return;
+    let d = v.replace(/\D/g, "");
+    if (d.length === 9 && d.startsWith("9")) d = "51" + d;
+    await deConv(sb.from("wa_conversaciones").update({ telefono: d || null }));
+    c.telefono = d || null;
+    pintarCabecera();
+    pintarLista();
+  };
   $("#botChk").checked = c.bot_activo;
   $("#listoBtn").style.display = c.requiere_renee ? "" : "none";
 }
