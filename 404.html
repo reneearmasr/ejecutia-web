@@ -10,6 +10,11 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-GYXSDERDXG', { allow_google_signals: false, allow_ad_personalization_signals: false });
+    // Cuenta los clics en los botones de WhatsApp (sin datos de la persona)
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+      if (a) gtag('event', 'clic_whatsapp', { ubicacion: a.getAttribute('data-wa') || 'otro' });
+    }, true);
   </script>
   <meta name="theme-color" content="#07152d">
   <meta name="robots" content="noindex">
@@ -57,7 +62,7 @@
     <p>El enlace puede estar roto o la página ya no existe. Vuelve al inicio de Ejecutia Perú o escríbenos por WhatsApp si necesitas una demo.</p>
     <div class="actions">
       <a class="action primary" href="/">Ir al inicio</a>
-      <a class="action secondary" href="https://wa.me/51941869472?text=Hola%2C%20quiero%20solicitar%20una%20demo%20de%20Ejecutia." target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
+      <a class="action secondary" data-wa="pagina_404" href="https://wa.me/51941869472?text=Hola%2C%20quiero%20solicitar%20una%20demo%20de%20Ejecutia." target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
     </div>
   </main>
   <footer>
